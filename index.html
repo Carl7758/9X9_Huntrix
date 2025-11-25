@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>九九乘法表大挑戰</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="game-container">
+        <div id="start-screen" class="screen">
+            <h1>九九乘法大冒險</h1>
+            <button id="settings-btn" class="settings-btn" title="設定">⚙️</button>
+            <div class="input-group">請輸入你的名字：
+                <input type="text" id="player-name-input" placeholder="例如：RAY" autofocus>
+                <button id="start-game-btn">開始遊戲</button>
+            </div>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            <header>
+                <h1>九九乘法表大挑戰</h1>
+                <div class="score-board">
+                    <span>得分: <span id="score">0</span></span>
+                    <span>連續答對: <span id="streak">0</span></span>
+                </div>
+            </header>
+
+            <main>
+                <div class="question-area">
+                    <span id="num1">?</span>
+                    <span class="operator">×</span>
+                    <span id="num2">?</span>
+                    <span class="equals">=</span>
+                </div>
+
+                <div class="input-area">
+                    <input type="number" id="answer-input" placeholder="?">
+                    <button id="submit-btn">送出</button>
+                </div>
+
+                <div id="feedback" class="feedback-message"></div>
+
+                <div class="game-extras">
+                    <div class="mistake-history">
+                        <h3>錯題本 📝</h3>
+                        <ul id="mistake-list"></ul>
+                    </div>
+                    <div class="pokemon-collection">
+                        <h3>我的偶像收藏 (<span id="pokemon-count">0</span>) 🎤</h3>
+                        <div id="pokemon-grid"></div>
+                    </div>
+                </div>
+            </main>
+
+            <div id="pokeball-animation" class="hidden">
+                <div class="pokeball"></div>
+                <div class="catch-message">蒐集成功！</div>
+            </div>
+        </div>
+
+        <div id="pokemon-reveal" class="hidden">
+            <img id="reveal-img" src="" alt="Pokemon Reveal">
+            <div id="reveal-name"></div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>遊戲設定</h2>
+            <div class="setting-item">
+                <label for="threshold-input">答對幾題抓一次偶像？</label>
+                <input type="number" id="threshold-input" min="1" max="50" value="10">
+            </div>
+            <button id="save-settings-btn" class="btn">儲存</button>
+        </div>
+    </div>
+
+    <script src="script.js?v=3"></script>
+</body>
+
+</html>

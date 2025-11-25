@@ -1,0 +1,531 @@
+:root {
+    --primary-color: #FF6B6B;
+    --secondary-color: #4ECDC4;
+    --accent-color: #FFE66D;
+    --text-color: #2C3E50;
+    --bg-color: #F7F9FC;
+    --card-bg: #FFFFFF;
+    --success-color: #2ECC71;
+    --error-color: #E74C3C;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Fredoka', sans-serif;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 10% 20%, rgb(255, 246, 236) 0%, rgb(248, 250, 226) 90%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-color);
+}
+
+.game-container {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    border: 5px solid var(--secondary-color);
+    position: relative;
+    /* For settings btn positioning context if needed */
+}
+
+h1 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+/* Start Screen */
+#start-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+#player-name-input {
+    font-size: 1.5rem;
+    padding: 10px;
+    border: 3px solid #ddd;
+    border-radius: 15px;
+    outline: none;
+    text-align: center;
+    font-family: 'Fredoka', sans-serif;
+    width: 80%;
+}
+
+#player-name-input:focus {
+    border-color: var(--secondary-color);
+}
+
+#start-game-btn {
+    font-size: 1.5rem;
+    padding: 10px 30px;
+    background-color: var(--success-color);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: 'Fredoka', sans-serif;
+    transition: transform 0.1s, background-color 0.3s;
+    box-shadow: 0 4px 0 #27ae60;
+}
+
+#start-game-btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+#start-game-btn:hover {
+    background-color: #2ecc71;
+}
+
+/* Settings UI */
+.settings-btn {
+    position: absolute;
+    top: -10px;
+    right: 0;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+    z-index: 10;
+}
+
+.settings-btn:hover {
+    transform: rotate(90deg);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 400px;
+}
+
+.setting-item {
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.setting-item label {
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.setting-item input {
+    padding: 10px;
+    font-size: 1.2rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    width: 100px;
+    margin: 0 auto;
+}
+
+.btn {
+    font-size: 1.2rem;
+    padding: 8px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Game Screen */
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    background: var(--accent-color);
+    padding: 10px;
+    border-radius: 15px;
+    color: #555;
+    font-weight: 600;
+}
+
+.question-area {
+    font-size: 4rem;
+    font-weight: bold;
+    margin: 2rem 0;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+#answer-input {
+    width: 120px;
+    font-size: 2rem;
+    padding: 10px;
+    text-align: center;
+    border: 3px solid #ddd;
+    border-radius: 15px;
+    outline: none;
+    font-family: 'Fredoka', sans-serif;
+    transition: border-color 0.3s;
+}
+
+#answer-input:focus {
+    border-color: var(--secondary-color);
+}
+
+/* Remove spinner from number input */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#submit-btn {
+    font-size: 1.5rem;
+    padding: 10px 25px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: 'Fredoka', sans-serif;
+    transition: transform 0.1s, background-color 0.3s;
+    box-shadow: 0 4px 0 #c0392b;
+}
+
+#submit-btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+#submit-btn:hover {
+    background-color: #ff5252;
+}
+
+.feedback-message {
+    height: 2rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+.feedback-correct {
+    color: var(--success-color);
+    animation: pulse 0.5s ease-in-out;
+}
+
+.feedback-wrong {
+    color: var(--error-color);
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25%,
+    75% {
+        transform: translateX(-10px);
+    }
+
+    50% {
+        transform: translateX(10px);
+    }
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .question-area {
+        font-size: 3rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* New Features Styles */
+.game-extras {
+    display: flex;
+    gap: 20px;
+    margin-top: 2rem;
+    text-align: left;
+    flex-wrap: wrap;
+}
+
+.mistake-history,
+.pokemon-collection {
+    flex: 1;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 15px;
+    min-width: 200px;
+    border: 2px solid #eee;
+}
+
+.mistake-history h3,
+.pokemon-collection h3 {
+    color: var(--text-color);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 5px;
+}
+
+#mistake-list {
+    list-style: none;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+#mistake-list li {
+    color: var(--error-color);
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    border-bottom: 1px dashed #ddd;
+    padding-bottom: 2px;
+}
+
+#pokemon-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.pokemon-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.2));
+    transition: transform 0.2s;
+}
+
+.pokemon-img:hover {
+    transform: scale(1.2);
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+/* Pokeball Animation Overlay */
+#pokeball-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.pokeball {
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle at 35% 35%, white 5%, transparent 10%),
+        linear-gradient(to bottom, #e74c3c 48%, #2c3e50 48%, #2c3e50 52%, white 52%);
+    border-radius: 50%;
+    border: 5px solid #2c3e50;
+    position: relative;
+    animation: throwBall 1s ease-in-out infinite;
+}
+
+.pokeball::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    background: white;
+    border: 4px solid #2c3e50;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.catch-message {
+    color: white;
+    font-size: 2rem;
+    margin-top: 20px;
+    font-weight: bold;
+    animation: pulse 1s infinite;
+}
+
+@keyframes throwBall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-20px) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    75% {
+        transform: translateY(-10px) rotate(10deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+/* Large Pokemon Reveal Overlay */
+#pokemon-reveal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+}
+
+#reveal-img {
+    width: 90vmin;
+    height: 90vmin;
+    object-fit: contain;
+    animation: revealPop 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+}
+
+#reveal-name {
+    color: white;
+    font-size: 2rem;
+    margin-top: 20px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes revealPop {
+    0% {
+        transform: scale(0) rotate(-360deg);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Shrink Animation Class */
+.shrink-to-grid {
+    animation: shrinkMove 0.8s ease-in-out forwards !important;
+}
+
+@keyframes shrinkMove {
+    0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.05) translate(0, 50vh);
+        opacity: 0;
+    }
+}
